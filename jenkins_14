@@ -1,0 +1,59 @@
+pipeline {
+    agent {
+        label 'slave1'
+    }
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['Dev', 'QA', 'Prod'],
+            description: 'Select the environment to deploy'
+        )
+
+    }
+      tools {
+        maven 'maven'
+    }
+      environment {
+        GIT_REPO = 'https://github.com/example/repo.git'
+    }
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git url: env.GIT_REPO
+            }
+        }
+         stage('Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+          stage('Deploy') {
+            steps {
+                echo "Deploying to ${params.ENVIRONMENT}"
+                sh 'mvn clean deploy'
+            }
+        }
+    }
+
+
+ post {
+        success {
+            echo "Pipeline executed successfully."
+        }
+
+        failure {
+            echo "Pipeline execution failed."
+        }
+
+        always {
+            echo "Pipeline execution completed."
+        }
+    }
+}
+ 

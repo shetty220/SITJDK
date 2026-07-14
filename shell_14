@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+#########
+#author: 	karthik
+#date:		07/14/2026
+#purpose :
+
+touch /opt/service_report.txt
+REp="/opt/service_report.txt"
+Timestamp=$(date +%Y-%m-%d_%H:%M:%S)
+ip_address=(systemctl status httpd | grep Active | awk '{print $NF}')
+
+if [ "$ip_address" == "active" ]
+then
+    echo "Apache server is running -Timestamp: $Timestamp" >> $REp
+else
+    echo "Apache server is not running-Timestamp: $Timestamp" >> $REp
+
+fi  
