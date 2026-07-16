@@ -1,0 +1,5 @@
+backup_sammple
+/terra/.terra*
+/terra/terraform.tfstate
+/terra/terraform.tfstate.backup
+
