@@ -1,0 +1,11 @@
+FROM maven as build
+WORKDIR /opt
+COPY . .
+RUN mvn clean install
+
+FROM tomcat 
+WORKDIR /opt
+COPY --from build /opt/target/*.war  /opt/target/.
+RUN mv /opt/target/*.war /usr/local/tomcat/webapps/ROOT.war
+EXPOSE 8080
+

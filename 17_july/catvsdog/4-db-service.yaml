@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service
+  labels:
+   env: dev
+   name: db-service
+spec:
+  type: ClusterIP
+
+  selector:
+    name: db-pod
+    env: dev
+  ports:
+    - port: 5432
+      targetPort: 5432

@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowReadWriteDailyBackups",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::company-backup",
+        "arn:aws:s3:::company-backup/daily-backups/*"
+      ]
+    },
+    {
+      "Sid": "ExplicitDenyDelete",
+      "Effect": "Deny",
+      "Action": [
+        "s3:DeleteBucket",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::company-backup",
+        "arn:aws:s3:::company-backup/daily-backups/*"
+      ]
+    }
+  ]
+}

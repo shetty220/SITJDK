@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker-pd
+  labels:
+    name: worker-pd
+    env: dev
+spec:
+  containers:
+    - name: worker-pod
+      image: dockersamples/examplevotingapp_worker

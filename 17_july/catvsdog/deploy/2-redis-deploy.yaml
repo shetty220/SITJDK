@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    name: redis-pod
+    env: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      name: redis-pod
+      env: dev
+  template:
+    metadata:
+      labels:
+        name: redis-pod
+        env: dev
+    spec:
+      containers:
+        - name: redis-pod
+          image: redis:latest
+          ports:
+            - containerPort: 6379

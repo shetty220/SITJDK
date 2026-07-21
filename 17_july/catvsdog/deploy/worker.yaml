@@ -1,0 +1,23 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels:
+    name: worker
+    env: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+        name: worker-pd
+        env: dev
+  template:
+    metadata:
+      labels:
+        name: worker-pd
+        env: dev
+    spec:
+      containers:
+        - name: worker-pod
+          image: dockersamples/examplevotingapp_worker

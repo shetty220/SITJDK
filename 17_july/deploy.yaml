@@ -1,0 +1,33 @@
+#eksctl create cluster --name <name> --version <> --nodegroup-name <> --node-type t3.micro --nodes 4 --managed 
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: 17-deploy
+  labels:
+    app: sample
+    env: dev
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+      env: dev
+  template:
+    metadata:
+      name: 17_pod
+      labels:
+        app: nginx
+        env: dev
+    spec:
+      containers:
+         - name: nginx-container
+           image: nginx:latest
+           ports:
+             - containerPort: 80
+
+
+
+
+
+

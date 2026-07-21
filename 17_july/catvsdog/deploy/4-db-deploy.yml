@@ -1,0 +1,30 @@
+---
+apiVersion : apps/v1
+kind : Deployment
+metadata :
+  name: db-deploy
+  labels:
+    name: db-deploy
+    env: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+          name: db-pod
+          env: dev
+  template:
+    metadata:
+     labels:
+      name: db-pod
+      env: dev
+    spec:  
+     containers:
+      - name: db-pod
+        image: postgres:9.4
+        env:
+        - name: POSTGRES_USER
+          value: "postgres"
+        - name: POSTGRES_PASSWORD
+          value: "postgres"
+        ports:
+         - containerPort: 5432

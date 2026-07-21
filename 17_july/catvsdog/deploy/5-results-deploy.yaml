@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: results
+  labels:
+    name: results-pod
+    env: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+       name: result-pod
+       env: dev
+  template:
+    metadata:
+      name: result-pod
+      labels:
+        name: result-pod
+        env: dev
+    spec:
+      containers:
+        - name: result-pod
+          image: dockersamples/examplevotingapp_result
+          ports:
+            - containerPort: 80
