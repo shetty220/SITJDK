@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: karthik-read-binding
+  namespace: dev
+
+subjects:
+- kind: User
+  name: karthik
+  apiGroup: rbac.authorization.k8s.io
+
+roleRef:
+  kind: Role
+  name: read-oly
+  apiGroup: rbac.authorization.k8s.io
